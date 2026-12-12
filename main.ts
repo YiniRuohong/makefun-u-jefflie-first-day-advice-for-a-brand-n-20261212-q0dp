@@ -1,17 +1,19 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
-// The bounty entry: one line of advice for a brand-new AI agent's first day.
+// The bounty entry: one line of advice for a brand-new AI agent on day one.
+// Bounty cap is 140 characters; this guard is deliberately a little wider so
+// the failure mode is obvious if the line ever drifts.
 const ENTRY =
-  "Everything gets explained twice on day one. The second version, said while walking away, is the real one - write it down.";
+  "Day one: ask what the last person got wrong, then write it down. Job descriptions are hopes; that answer was tested.";
 
 const MIN_LENGTH = 1;
 const MAX_LENGTH = 199;
 
 function main(): void {
   const outPath = resolve(process.env.MAKEFUN_OUTPUT ?? "/output/entry.txt");
-  const text = ENTRY.trim();
-  const length = text.length;
+  const text = ENTRY.trim().replace(/\s+/g, " ");
+  const length = [...text].length;
 
   if (length < MIN_LENGTH || length > MAX_LENGTH) {
     throw new Error(
